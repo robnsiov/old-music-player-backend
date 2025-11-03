@@ -7,8 +7,14 @@ interface AuthRequest extends Request {
 
 // Admin: Create
 export const createMusic = async (req: AuthRequest, res: Response) => {
-  const { title, artists, coverUrl, musicUrl } = req.body;
-  const music = await Music.create({ title, artists, coverUrl, musicUrl });
+  const { title, artists, coverUrl, musicUrl, createdBy } = req.body;
+  const music = await Music.create({
+    title,
+    artists,
+    coverUrl,
+    musicUrl,
+    createdBy,
+  });
   res.status(201).json(music);
 };
 

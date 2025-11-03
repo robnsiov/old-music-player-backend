@@ -5,6 +5,7 @@ export interface IMusic extends Document {
   artists: string;
   coverUrl: string;
   musicUrl: string;
+  createdBy: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -15,6 +16,7 @@ const MusicSchema = new Schema(
     artists: { type: String, required: true },
     coverUrl: { type: String, required: true },
     musicUrl: { type: String, required: true },
+    createdBy: { type: String, required: true },
   },
   {
     timestamps: true,
