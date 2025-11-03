@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import connectDB from "./config/db";
+import { globalErrors } from "./middleware/globalErrors.middleware";
 import { notFound } from "./middleware/notFound.middleware";
 import authRoutes from "./routes/auth.routes";
 import musicRoutes from "./routes/music.routes";
@@ -17,6 +18,7 @@ app.use("/api/music", musicRoutes);
 app.use("/api/upload", uploadRoutes);
 
 app.use(notFound);
+app.use(globalErrors);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

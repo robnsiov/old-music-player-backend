@@ -20,6 +20,7 @@ const MusicSchema = new Schema(
   },
   {
     timestamps: true,
+    versionKey: false,
   }
 );
 
